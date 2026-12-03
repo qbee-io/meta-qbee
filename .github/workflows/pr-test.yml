@@ -26,7 +26,7 @@ jobs:
     runs-on: [self-hosted, Linux, X64]
     timeout-minutes: 600
     container:
-      image: ghcr.io/siemens/kas/kas:5.0-debian-bookworm
+      image: ghcr.io/siemens/kas/kas:5.0-debian-bookworm@sha256:0fc00732f93de134bafede5b47621c4ea6e9d55663057395a950727899441335
       options: --user 1000:1000
       env:
         KAS_CLONE_DEPTH: 0
@@ -42,7 +42,7 @@ jobs:
         - /etc/passwd:/etc/passwd:ro
         - /etc/group:/etc/group:ro
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           clean: true
           fetch-depth: 0
